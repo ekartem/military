@@ -75,15 +75,21 @@
       text-wrap: balance;
     }
 
-    .lang-switch { display:flex; width:max-content; gap:3px; margin:0 0 18px auto; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
+    .top-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 20px; }
+.back-link { color:var(--accent-dark); font-weight:700; text-decoration:none; }
+.back-link:hover { text-decoration:underline; }
+.back-link:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.lang-switch { display:flex; width:max-content; gap:3px; margin:0; padding:3px; background:#fff; border:1px solid var(--line); border-radius:999px; }
 .lang-opt { display:inline-flex; min-width:56px; min-height:29px; align-items:center; justify-content:center; padding:0 13px; color:var(--accent-dark); text-decoration:none; border-radius:999px; font-size:.78rem; font-weight:800; line-height:1.1; letter-spacing:.08em; text-transform:uppercase; }
 .lang-opt:hover { background:var(--accent-soft); }
 .lang-opt[aria-current] { color:#fff; background:var(--accent); }
 .lang-opt:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 .landing-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:start; margin:30px 0 0; text-align:left; }
-.landing-abstract { margin:0; font-size:.95rem; line-height:1.58; }
+.landing-abstract { font-size:1rem; line-height:1.58; }
+.landing-abstract p { margin:0; }
+.landing-abstract p + p { margin-top:14px; }
 .landing-thumb { display:block; width:170px; height:auto; margin:4px 0 0; padding:6px; background:#fff; border:1px solid var(--line); border-radius:10px; }
-@media (max-width:560px) { .lang-switch{margin:0 auto 18px} .landing-intro{grid-template-columns:1fr; gap:14px} .landing-thumb{grid-row:1; width:150px; margin:0 auto} }
+@media (max-width:560px) { .landing-intro{grid-template-columns:1fr; gap:14px} .landing-thumb{grid-row:1; width:150px; margin:0 auto} }
     .doc-byline { display: grid; gap: 2px; max-width: 520px; margin: 22px auto 0; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
     .doc-byline .byline-name { font-weight: 700; }
     .doc-byline .byline-copy { margin-top: 3px; font-size: 0.75rem; }
@@ -211,7 +217,9 @@
       }
     }
 
-    @media (min-width:561px) { html{font-size:112.5%} .landing-card{width:min(100%,880px)} h1{font-size:clamp(2.15rem,5.4vw,3.6rem)} .eyebrow{font-size:.78rem} .doc-byline{font-size:.88rem} .doc-byline .byline-copy{font-size:.82rem} .language-label{font-size:.76rem} .narration-btn{font-size:.84rem} .narration-time{font-size:.8rem} }
+.eyebrow{font-size:.8rem} .doc-byline{font-size:.92rem} .doc-byline .byline-copy{font-size:.86rem} .back-link{font-size:.92rem} .lang-opt{font-size:.8rem} .narration-btn{font-size:.86rem} .narration-time{font-size:.82rem}
+@media (min-width:561px) { html{font-size:125%} .landing-card{width:min(100%,1000px)} h1{font-size:clamp(2.1rem,4.8vw,3.1rem)} }
+@media (max-width:560px) { html{font-size:106.25%} }
 .document-group { align-items:start; }
 .document-link { min-height:64px; }
 .document-link .document-title { margin-top:0; }
@@ -231,9 +239,12 @@
 </head>
 <body>
   <main class="landing-card" aria-labelledby="page-title">
-    <div class="lang-switch" role="group" aria-label="Мова">
-      <a class="lang-opt" href="index.html" hreflang="en" lang="en" title="English">EN</a>
-      <a class="lang-opt" href="index_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+    <div class="top-bar">
+      <a class="back-link" href="https://ekartem.github.io/site/index_ua.html">← На головну</a>
+      <div class="lang-switch" role="group" aria-label="Мова">
+        <a class="lang-opt" href="index.html" hreflang="en" lang="en" title="English">EN</a>
+        <a class="lang-opt" href="index_ua.html" hreflang="uk" lang="uk" title="Українська" aria-current="page">UA</a>
+      </div>
     </div>
     <p class="eyebrow">Дослідницька програма · Агентна модель</p>
     <h1 id="page-title">Культура командування та її зміна знизу</h1>
@@ -243,7 +254,10 @@
       <span class="byline-copy">Серпень 2026 року</span>
     </p>
     <div class="landing-intro">
-      <p class="landing-abstract">Сили оборони України задекларували перехід до місійного командування, проте в єдиному знайденому нами дослідженні на рівні підрозділів найвищу середню оцінку отримала ієрархічна культура. Програма з’ясовує, який підхід забезпечить стійкі зміни після завершення втручання: запровадження практики наказом, створення захищеної ніші чи підвищення психологічної безпеки. В агентній моделі кожен військовослужбовець дотримується практики з переконання, за звичкою або через страх покарання. Модель реалізовано, але ще не перевірено на польових даних, тому її висновки є гіпотезами: практика, запроваджена наказом, тримається на страху й після скасування наказу лишається на папері; досвід захищеної ніші поширюється лише через нечисленні зв’язки між відділеннями; психологічна безпека може бути найефективнішою в поєднанні з іншими стратегіями.</p>
+      <div class="landing-abstract">
+        <p>Сили оборони України задекларували перехід до місійного командування, проте в єдиному знайденому нами дослідженні на рівні підрозділів найвищу середню оцінку отримала ієрархічна культура. Програма з’ясовує, який підхід забезпечить стійкі зміни після завершення втручання: запровадження практики наказом, створення захищеної ніші чи підвищення психологічної безпеки. В агентній моделі кожен військовослужбовець дотримується практики з переконання, за звичкою або через страх покарання.</p>
+        <p><strong>Основні висновки</strong> поки що є гіпотезами, бо модель реалізовано, але ще не перевірено на польових даних: практика, запроваджена наказом, тримається на страху й після скасування наказу лишається на папері; досвід захищеної ніші поширюється лише через нечисленні зв’язки між відділеннями; психологічна безпека може бути найефективнішою в поєднанні з іншими стратегіями.</p>
+      </div>
       <img class="landing-thumb" src="thumb.svg" alt="Схема: чотири стани дотримання практики та переходи між ними">
     </div>
     <nav class="resource-links" aria-label="Модель і документи">
